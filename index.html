@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f2e9">
+<title>VisionBoard - Dream Life Planner</title>
+<style>
+:root {
+  --bg:#f7f2e9; --card:#fffdf8; --gold:#ad8750;
+  --ink:#40382f; --muted:#938879; --line:#e9dfd0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:Georgia,'Times New Roman',serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;border-bottom:1px solid var(--line);
+}
+.logo{font-size:23px;letter-spacing:3px;color:var(--gold)}
+select{
+ background:var(--card);border:1px solid var(--line);
+ padding:9px;border-radius:10px;color:var(--ink);
+}
+main{max-width:900px;margin:auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:25px 5px 30px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}
+h1{font-size:38px;font-weight:normal;margin:13px 0}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.7}
+.panel{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:20px;padding:22px;margin:18px 0;
+ box-shadow:0 8px 30px #806b4810;
+}
+label{display:block;margin-bottom:10px;font-size:14px}
+textarea{
+ width:100%;min-height:110px;padding:15px;
+ border:1px solid var(--line);border-radius:12px;
+ background:#fffefa;color:var(--ink);resize:vertical;
+}
+.primary{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:var(--gold);color:white;margin-top:13px;
+ letter-spacing:1px;
+}
+.secondary{
+ padding:10px 16px;border:1px solid var(--line);
+ border-radius:10px;background:transparent;color:var(--ink);
+}
+h2{font-size:22px;font-weight:normal}
+.categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+ border:1px solid var(--line);border-radius:30px;
+ padding:9px 13px;background:#fffefa;color:var(--ink);
+ font-size:13px;
+}
+.chip.active{background:#eee1cd;border-color:var(--gold)}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+}
+.board{
+ min-height:155px;border-radius:15px;padding:16px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ background:linear-gradient(145deg,#e8d7bb,#f7eddf 55%,#c5aa84);
+ color:#51402e;overflow:hidden;
+}
+.board:nth-child(3n+2){
+ background:linear-gradient(145deg,#d6d9cb,#f0e8d9,#b9a58b)
+}
+.board:nth-child(3n){
+ background:linear-gradient(145deg,#d9c4b7,#f6e6d9,#ad927e)
+}
+.board small{letter-spacing:2px}
+.board strong{font-size:22px;font-weight:normal}
+.empty{
+ text-align:center;padding:25px;color:var(--muted);
+ border:1px dashed var(--line);border-radius:14px;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.modal{
+ display:none;position:fixed;inset:0;background:#29231dcc;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modalbox{
+ background:var(--card);padding:25px;border-radius:20px;
+ width:100%;max-width:390px;text-align:center;
+}
+.close{float:right;border:0;background:none;font-size:22px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VISIONBOARD</div>
+ <select id="language" aria-label="Language">
+  <option value="en">English</option>
+  <option value="tr">Türkçe</option>
+  <option value="de">Deutsch</option>
+  <option value="fr">Français</option>
+  <option value="es">Español</option>
+  <option value="it">Italiano</option>
+  <option value="nl">Nederlands</option>
+  <option value="pt">Português</option>
+ </select>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="eyebrow">DREAM • DESIGN • ACHIEVE</div>
+  <h1 data-i="title">Your dream life starts here.</h1>
+  <p class="subtitle" data-i="subtitle">
+   Imagine the life you want. Give your dreams a place to grow.
+  </p>
+ </section>
+
+ <section class="panel">
+  <label data-i="promptLabel" for="dream">Describe your dream life</label>
+  <textarea id="dream" data-ph="placeholder"
+   placeholder="A beautiful home, financial freedom, travel..."></textarea>
+  <div class="categories" id="categories">
+   <button class="chip active" data-cat="Dream Life">✨ Dream Life</button>
+   <button class="chip" data-cat="Money">💰 Money</button>
+   <button class="chip" data-cat="Travel">✈️ Travel</button>
+   <button class="chip" data-cat="Career">💼 Career</button>
+   <button class="chip" data-cat="Love">❤️ Love</button>
+   <button class="chip" data-cat="Home">🏡 Home</button>
+  </div>
+  <button class="primary" id="create" data-i="create">
+   CREATE MY DREAM BOARD
+  </button>
+  <p class="subtitle" id="notice" style="font-size:12px"></p>
+ </section>
+
+ <section>
+  <h2 data-i="myBoards">My dream boards</h2>
+  <div class="grid" id="boards"></div>
+ </section>
+
+ <section class="panel" style="text-align:center">
+  <div class="eyebrow">YOUR NEXT LEVEL</div>
+  <h2 data-i="premiumTitle">Make your dreams limitless.</h2>
+  <p class="subtitle" data-i="premiumText">
+   Unlock exclusive themes and unlimited boards.
+  </p>
+  <button class="secondary" id="premium" data-i="premium">
+   EXPLORE PREMIUM
+  </button>
+ </section>
+</main>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <button class="close" id="close">×</button>
+  <div class="eyebrow">VISIONBOARD PREMIUM</div>
+  <h2>Dream without limits.</h2>
+  <p class="subtitle">Unlimited boards, exclusive themes and more creative tools.</p>
+  <p><strong>Premium plans coming soon.</strong></p>
+  <button class="primary" id="ok">OK</button>
+ </div>
+</div>
+
+<footer>VISIONBOARD · Your dream life starts here.</footer>
+
+<script>
+const translations={
+ en:{title:"Your dream life starts here.",subtitle:"Imagine the life you want. Give your dreams a place to grow.",promptLabel:"Describe your dream life",placeholder:"A beautiful home, financial freedom, travel...",create:"CREATE MY DREAM BOARD",myBoards:"My dream boards",premiumTitle:"Make your dreams limitless.",premiumText:"Unlock exclusive themes and unlimited boards.",premium:"EXPLORE PREMIUM",empty:"Your dream boards will appear here.",saved:"Your board has been saved on this device.",required:"Write a little about your dream first.",notice:"AI image generation will be connected in the next development phase."},
+ tr:{title:"Hayalindeki hayat burada başlıyor.",subtitle:"İstediğin hayatı hayal et. Hayallerine büyüyecek bir yer aç.",promptLabel:"Hayalindeki hayatı anlat",placeholder:"Güzel bir ev, finansal özgürlük, seyahat...",create:"HAYAL PANOMU OLUŞTUR",myBoards:"Hayal panolarım",premiumTitle:"Hayallerinin sınırı olmasın.",premiumText:"Özel temaları ve sınırsız panoları keşfet.",premium:"PREMIUM'U KEŞFET",empty:"Hayal panoların burada görünecek.",saved:"Panon bu cihaza kaydedildi.",required:"Önce hayalini biraz anlat.",notice:"AI görsel üretimi sonraki geliştirme aşamasında bağlanacak."},
+ de:{title:"Dein Traumleben beginnt hier.",subtitle:"Stell dir dein Wunschleben vor.",promptLabel:"Beschreibe dein Traumleben",placeholder:"Ein schönes Zuhause, finanzielle Freiheit...",create:"MEIN TRAUMBOARD ERSTELLEN",myBoards:"Meine Traumboards",premiumTitle:"Grenzenlose Träume.",premiumText:"Exklusive Designs und unbegrenzte Boards.",premium:"PREMIUM ENTDECKEN",empty:"Deine Boards erscheinen hier.",saved:"Dein Board wurde gespeichert.",required:"Beschreibe zuerst deinen Traum.",notice:"Die KI-Bildgenerierung folgt in einer späteren Phase."},
+ fr:{title:"La vie de tes rêves commence ici.",subtitle:"Imagine la vie que tu souhaites.",promptLabel:"Décris la vie de tes rêves",placeholder:"Une belle maison, la liberté financière...",create:"CRÉER MON TABLEAU",myBoards:"Mes tableaux",premiumTitle:"Des rêves sans limites.",premiumText:"Découvre des thèmes exclusifs.",premium:"DÉCOUVRIR PREMIUM",empty:"Tes tableaux apparaîtront ici.",saved:"Ton tableau est enregistré.",required:"Décris d'abord ton rêve.",notice:"La génération d'images IA sera ajoutée ultérieurement."},
+ es:{title:"La vida de tus sueños empieza aquí.",subtitle:"Imagina la vida que deseas.",promptLabel:"Describe la vida de tus sueños",placeholder:"Una casa bonita, libertad financiera...",create:"CREAR MI TABLERO",myBoards:"Mis tableros",premiumTitle:"Sueños sin límites.",premiumText:"Descubre temas exclusivos.",premium:"DESCUBRIR PREMIUM",empty:"Tus tableros aparecerán aquí.",saved:"Tu tablero está guardado.",required:"Describe primero tu sueño.",notice:"La generación de imágenes IA llegará en una próxima fase."},
+ it:{title:"La vita dei tuoi sogni inizia qui.",subtitle:"Immagina la vita che desideri.",promptLabel:"Descrivi la vita dei tuoi sogni",placeholder:"Una bella casa, libertà finanziaria...",create:"CREA LA MIA BACHECA",myBoards:"Le mie bacheche",premiumTitle:"Sogni senza limiti.",premiumText:"Scopri temi esclusivi.",premium:"SCOPRI PREMIUM",empty:"Le tue bacheche appariranno qui.",saved:"La tua bacheca è stata salvata.",required:"Descrivi prima il tuo sogno.",notice:"La generazione di immagini AI arriverà in una fase successiva."},
+ nl:{title:"Jouw droomleven begint hier.",subtitle:"Stel je het leven voor dat je wilt.",promptLabel:"Beschrijf jouw droomleven",placeholder:"Een mooi huis, financiële vrijheid...",create:"MAAK MIJN DROOMBORD",myBoards:"Mijn droomborden",premiumTitle:"Dromen zonder grenzen.",premiumText:"Ontdek exclusieve thema's.",premium:"ONTDEK PREMIUM",empty:"Je borden verschijnen hier.",saved:"Je bord is opgeslagen.",required:"Beschrijf eerst je droom.",notice:"AI-beeldgeneratie wordt later toegevoegd."},
+ pt:{title:"A vida dos teus sonhos começa aqui.",subtitle:"Imagina a vida que desejas.",promptLabel:"Descreve a vida dos teus sonhos",placeholder:"Uma casa bonita, liberdade financeira...",create:"CRIAR O MEU PAINEL",myBoards:"Os meus painéis",premiumTitle:"Sonhos sem limites.",premiumText:"Descobre temas exclusivos.",premium:"DESCOBRIR PREMIUM",empty:"Os teus painéis aparecerão aqui.",saved:"O teu painel foi guardado.",required:"Descreve primeiro o teu sonho.",notice:"A geração de imagens por IA será adicionada numa próxima fase."}
+};
+let lang="en",category="Dream Life";
+const $=id=>document.getElementById(id);
+function t(key){return translations[lang][key]||translations.en[key]}
+function applyLanguage(){
+ lang=$("language").value;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ $("dream").placeholder=t("placeholder");
+ render();
+}
+$("language").addEventListener("change",applyLanguage);
+document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");category=btn.dataset.cat;
+}));
+function getBoards(){
+ try{return JSON.parse(localStorage.getItem("visionBoards")||"[]")}
+ catch(e){return []}
+}
+function render(){
+ const boards=getBoards(),box=$("boards");
+ box.innerHTML="";
+ if(!boards.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+t("empty")+'</div>';return}
+ boards.forEach(b=>{
+  const card=document.createElement("article");
+  card.className="board";
+  const tag=document.createElement("small");
+  tag.textContent=b.category.toUpperCase();
+  const title=document.createElement("strong");
+  title.textContent=b.title;
+  const date=document.createElement("small");
+  date.textContent=b.date;
+  card.append(tag,title,date);box.append(card);
+ });
+}
+$("create").addEventListener("click",()=>{
+ const dream=$("dream").value.trim();
+ if(!dream){$("notice").textContent=t("required");return}
+ const boards=getBoards();
+ boards.unshift({
+  title:dream.length>55?dream.slice(0,52)+"...":dream,
+  category:category,date:new Date().toLocaleDateString(),
+  description:dream
+ });
+ try{
+  localStorage.setItem("visionBoards",JSON.stringify(boards));
+  $("dream").value="";$("notice").textContent=t("saved");render();
+ }catch(e){$("notice").textContent="Storage unavailable. Please try again."}
+});
+$("premium").onclick=()=>$("modal").classList.add("show");
+$("close").onclick=$("ok").onclick=()=>$("modal").classList.remove("show");
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+applyLanguage();
+</script>
+</body>
+</html>
