@@ -118,12 +118,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <button class="btn full hidden" id="saveBoard" data-t="save">SAVE MY BOARD</button>
   <button class="btn secondary full hidden" id="downloadBoard" data-t="download">DOWNLOAD COLLAGE</button>
   <p class="muted" id="boardMessage"></p>
- </div>
- <div class="panel">
+  <div class="panel">
   <div class="eyebrow">AI DREAM STUDIO</div>
   <h2 data-t="aiTitle">Let AI create your dream world.</h2>
-  <p class="muted" data-t="aiText">AI image generation is coming soon. For now, create beautiful collages with your own photos.</p>
- </div>
+  <p class="muted">Describe your dream and add AI-generated visuals directly to your board.</p>
+  <textarea id="aiDreamInput" placeholder="Ex: Peaceful beach house at sunset with ocean view..."></textarea>
+  <button class="btn full" id="generateAiBtn">✨ GENERATE WITH AI</button>
+  <p class="muted" id="aiStatus"></p>
+  </div>
  <h2 data-t="savedBoards">Saved boards</h2>
  <div id="savedBoards"></div>
 </section>
@@ -423,6 +425,41 @@ applyLang();
 renderBoards();
 renderJournal();
 renderGoals();
+ const WORKER_URL = "https://visionboard-ai.elfangeldl.workers.dev";
+
+$("generateAiBtn").onclick = async () => {
+ const dreamText = $("aiDreamInput").value.trim();
+ if (!dreamText) {
+  $("aiStatus").textContent = "Please describe your dream first.";
+  return;
+ }
+ $("generateAiBtn").disabled = true;
+ $("aiStatus").textContent = "Creating your dream visual with AI... (10-15s)";
+ try {
+  const res = await fetch(WORKER_URL, {
+   method: "POST",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify({ dream: dreamText })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.success || !data.imageDataUrl) {
+   throw new Error(data.error || "AI generation failed.");
+  }
+  if (!Array.isArray(collageData)) collageData = [];
+  collageData.push(data.imageDataUrl);
+  const img = document.createElement("img");
+  img.src = data.imageDataUrl;
+  $("preview").appendChild(img);
+  $("saveBoard").classList.remove("hidden");
+  $("downloadBoard").classList.remove("hidden");
+  $("aiDreamInput").value = "";
+  $("aiStatus").textContent = "Added to your collage above! (" + (data.title || "AI Visual") + ")";
+  $("boardMessage").textContent = "Your collage is ready!";
+ } catch (e) {
+  $("aiStatus").textContent = e.message || "Could not generate image. Please try again.";
+ }
+ $("generateAiBtn").disabled = false;
+};
 </script>
 </body>
 </html>
