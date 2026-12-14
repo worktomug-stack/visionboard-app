@@ -3,234 +3,426 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f2e9">
-<title>VisionBoard - Dream Life Planner</title>
+<title>VisionBoard - Dream Life</title>
 <style>
-:root {
-  --bg:#f7f2e9; --card:#fffdf8; --gold:#ad8750;
-  --ink:#40382f; --muted:#938879; --line:#e9dfd0;
-}
+:root{--bg:#f7f2e9;--card:#fffdf8;--gold:#ad8750;--ink:#40382f;--muted:#938879;--line:#e9dfd0}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:Georgia,'Times New Roman',serif;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:20px 6%;border-bottom:1px solid var(--line);
-}
-.logo{font-size:23px;letter-spacing:3px;color:var(--gold)}
-select{
- background:var(--card);border:1px solid var(--line);
- padding:9px;border-radius:10px;color:var(--ink);
-}
-main{max-width:900px;margin:auto;padding:28px 18px 60px}
-.hero{text-align:center;padding:25px 5px 30px}
+header{position:sticky;top:0;z-index:5;background:#f7f2e9ed;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;letter-spacing:3px;color:var(--gold)}
+select{padding:8px;border:1px solid var(--line);border-radius:9px;background:white}
+main{max-width:850px;margin:auto;padding:20px 16px 90px}
+h1{font-size:34px;font-weight:normal;margin:12px 0}
+h2{font-size:23px;font-weight:normal}
+h3{font-size:18px;font-weight:normal}
+p{line-height:1.6}
+.muted{color:var(--muted);font-size:14px}
 .eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}
-h1{font-size:38px;font-weight:normal;margin:13px 0}
-.subtitle{color:var(--muted);font-size:15px;line-height:1.7}
-.panel{
- background:var(--card);border:1px solid var(--line);
- border-radius:20px;padding:22px;margin:18px 0;
- box-shadow:0 8px 30px #806b4810;
-}
-label{display:block;margin-bottom:10px;font-size:14px}
-textarea{
- width:100%;min-height:110px;padding:15px;
- border:1px solid var(--line);border-radius:12px;
- background:#fffefa;color:var(--ink);resize:vertical;
-}
-.primary{
- width:100%;padding:15px;border:0;border-radius:12px;
- background:var(--gold);color:white;margin-top:13px;
- letter-spacing:1px;
-}
-.secondary{
- padding:10px 16px;border:1px solid var(--line);
- border-radius:10px;background:transparent;color:var(--ink);
-}
-h2{font-size:22px;font-weight:normal}
-.categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{
- border:1px solid var(--line);border-radius:30px;
- padding:9px 13px;background:#fffefa;color:var(--ink);
- font-size:13px;
-}
-.chip.active{background:#eee1cd;border-color:var(--gold)}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-}
-.board{
- min-height:155px;border-radius:15px;padding:16px;
- display:flex;flex-direction:column;justify-content:space-between;
- background:linear-gradient(145deg,#e8d7bb,#f7eddf 55%,#c5aa84);
- color:#51402e;overflow:hidden;
-}
-.board:nth-child(3n+2){
- background:linear-gradient(145deg,#d6d9cb,#f0e8d9,#b9a58b)
-}
-.board:nth-child(3n){
- background:linear-gradient(145deg,#d9c4b7,#f6e6d9,#ad927e)
-}
-.board small{letter-spacing:2px}
-.board strong{font-size:22px;font-weight:normal}
-.empty{
- text-align:center;padding:25px;color:var(--muted);
- border:1px dashed var(--line);border-radius:14px;
-}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-.modal{
- display:none;position:fixed;inset:0;background:#29231dcc;
- align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modalbox{
- background:var(--card);padding:25px;border-radius:20px;
- width:100%;max-width:390px;text-align:center;
-}
-.close{float:right;border:0;background:none;font-size:22px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+.hero{text-align:center;padding:25px 8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin:16px 0;box-shadow:0 7px 25px #806b480c}
+.btn{border:0;border-radius:11px;padding:13px 17px;background:var(--gold);color:white}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%;margin-top:12px}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink);margin:7px 0 13px}
+textarea{min-height:100px;resize:vertical}
+label{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;border-radius:16px;padding:22px 12px;min-height:130px;text-align:center;color:#40382f;background:#dce8dc;font-size:16px}
+.tile span{display:block;font-size:32px;margin-bottom:12px}
+.tile:nth-child(2){background:#f7dcd3}
+.tile:nth-child(3){background:#e1def7}
+.tile:nth-child(4){background:#dceefa}
+.tile:nth-child(5){background:#f8edcf}
+.tile:nth-child(6){background:#eadfd1}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 13px}
+.nav button{white-space:nowrap;border:1px solid var(--line);border-radius:25px;background:var(--card);padding:10px 14px;color:var(--ink)}
+.nav button.active{background:var(--gold);color:white}
+.page{display:none}
+.page.active{display:block}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:15px}
+.photo-grid img{width:100%;height:175px;object-fit:cover;border-radius:9px}
+.photo-grid img:first-child:nth-last-child(odd){grid-column:span 2;height:220px}
+.board-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
+.board-card img{width:100%;max-height:230px;object-fit:cover;border-radius:10px}
+.quote{font-size:25px;line-height:1.5;text-align:center;padding:25px 8px}
+.goal{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.goal input{width:auto;margin:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdf8;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 4px;z-index:4}
+.bottom button{border:0;background:none;color:var(--muted);font-size:11px}
+.bottom span{display:block;font-size:20px;margin-bottom:3px}
+.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px}
+.hidden{display:none!important}
+.breath{text-align:center;padding:35px 5px}
+.circle{width:145px;height:145px;border-radius:50%;background:#dce8dc;margin:25px auto;display:grid;place-items:center;font-size:18px;animation:breathe 8s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(.8)}to{transform:scale(1.12)}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">VISIONBOARD</div>
- <select id="language" aria-label="Language">
-  <option value="en">English</option>
-  <option value="tr">Türkçe</option>
-  <option value="de">Deutsch</option>
-  <option value="fr">Français</option>
-  <option value="es">Español</option>
-  <option value="it">Italiano</option>
-  <option value="nl">Nederlands</option>
-  <option value="pt">Português</option>
+ <select id="lang" aria-label="Language">
+  <option value="en">English</option><option value="tr">Türkçe</option>
+  <option value="de">Deutsch</option><option value="fr">Français</option>
+  <option value="es">Español</option><option value="it">Italiano</option>
+  <option value="nl">Nederlands</option><option value="pt">Português</option>
  </select>
 </header>
 
 <main>
- <section class="hero">
+<section id="home" class="page active">
+ <div class="hero">
   <div class="eyebrow">DREAM • DESIGN • ACHIEVE</div>
-  <h1 data-i="title">Your dream life starts here.</h1>
-  <p class="subtitle" data-i="subtitle">
-   Imagine the life you want. Give your dreams a place to grow.
-  </p>
- </section>
-
+  <h1 data-t="welcome">Your dream life starts here.</h1>
+  <p class="muted" data-t="intro">Imagine it. Design it. Make it happen.</p>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">YOUR DREAM LIFE</div>
+  <h2 data-t="createTitle">Create your vision board</h2>
+  <p class="muted" data-t="createText">Choose your photos and let us arrange them into a beautiful collage.</p>
+  <button class="btn full" onclick="showPage('create')" data-t="start">CREATE MY BOARD</button>
+ </div>
+ <h2 data-t="explore">Explore your life</h2>
+ <div class="grid">
+  <button class="tile" onclick="showPage('create')"><span>🏔️</span>Vision Board</button>
+  <button class="tile" onclick="showPage('purpose')"><span>💗</span>Life Purpose</button>
+  <button class="tile" onclick="showPage('affirm')"><span>🌸</span>Affirmations</button>
+  <button class="tile" onclick="showPage('journal')"><span>📔</span>Dream Journal</button>
+  <button class="tile" onclick="showPage('goals')"><span>🎯</span>My Goals</button>
+  <button class="tile" onclick="showPage('relax')"><span>🧘</span>Relax & Breathe</button>
+ </div>
  <section class="panel">
-  <label data-i="promptLabel" for="dream">Describe your dream life</label>
-  <textarea id="dream" data-ph="placeholder"
-   placeholder="A beautiful home, financial freedom, travel..."></textarea>
-  <div class="categories" id="categories">
-   <button class="chip active" data-cat="Dream Life">✨ Dream Life</button>
-   <button class="chip" data-cat="Money">💰 Money</button>
-   <button class="chip" data-cat="Travel">✈️ Travel</button>
-   <button class="chip" data-cat="Career">💼 Career</button>
-   <button class="chip" data-cat="Love">❤️ Love</button>
-   <button class="chip" data-cat="Home">🏡 Home</button>
-  </div>
-  <button class="primary" id="create" data-i="create">
-   CREATE MY DREAM BOARD
-  </button>
-  <p class="subtitle" id="notice" style="font-size:12px"></p>
+  <div class="eyebrow">VISIONBOARD PREMIUM</div>
+  <h2 data-t="premiumTitle">Dream without limits.</h2>
+  <p class="muted" data-t="premiumText">Explore exclusive themes and future AI features.</p>
+  <button class="btn full" onclick="showPage('premium')" data-t="premiumBtn">EXPLORE PREMIUM</button>
  </section>
+</section>
 
- <section>
-  <h2 data-i="myBoards">My dream boards</h2>
-  <div class="grid" id="boards"></div>
- </section>
+<section id="create" class="page">
+ <div class="eyebrow">YOUR PERSONAL COLLAGE</div>
+ <h1 data-t="boardTitle">Create your dream board</h1>
+ <div class="panel">
+  <label data-t="boardName">Board name</label>
+  <input id="boardName" data-ph="boardPlaceholder" placeholder="My dream life">
+  <label data-t="photos">Choose photos from your phone</label>
+  <input id="photos" type="file" accept="image/*" multiple>
+  <p class="muted" data-t="photoHint">Select several photos. They will be arranged automatically.</p>
+  <button class="btn full" id="makeCollage" data-t="make">CREATE AUTOMATIC COLLAGE</button>
+  <div id="preview" class="photo-grid"></div>
+  <button class="btn full hidden" id="saveBoard" data-t="save">SAVE MY BOARD</button>
+  <button class="btn secondary full hidden" id="downloadBoard" data-t="download">DOWNLOAD COLLAGE</button>
+  <p class="muted" id="boardMessage"></p>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">AI DREAM STUDIO</div>
+  <h2 data-t="aiTitle">Let AI create your dream world.</h2>
+  <p class="muted" data-t="aiText">AI image generation is coming soon. For now, create beautiful collages with your own photos.</p>
+ </div>
+ <h2 data-t="savedBoards">Saved boards</h2>
+ <div id="savedBoards"></div>
+</section>
 
- <section class="panel" style="text-align:center">
-  <div class="eyebrow">YOUR NEXT LEVEL</div>
-  <h2 data-i="premiumTitle">Make your dreams limitless.</h2>
-  <p class="subtitle" data-i="premiumText">
-   Unlock exclusive themes and unlimited boards.
-  </p>
-  <button class="secondary" id="premium" data-i="premium">
-   EXPLORE PREMIUM
-  </button>
- </section>
+<section id="purpose" class="page">
+ <div class="eyebrow">YOUR WHY</div>
+ <h1 data-t="purposeTitle">My life purpose</h1>
+ <div class="panel">
+  <label data-t="purposeLabel">What matters most to you?</label>
+  <textarea id="purposeText" data-ph="purposePlaceholder" placeholder="Write about the life you want..."></textarea>
+  <button class="btn full" onclick="savePurpose()" data-t="save">SAVE</button>
+  <p class="muted" id="purposeMessage"></p>
+ </div>
+</section>
+
+<section id="affirm" class="page">
+ <div class="eyebrow">A LITTLE LOVE FOR YOURSELF</div>
+ <h1 data-t="affirmTitle">Daily affirmations</h1>
+ <div class="panel">
+  <div class="quote" id="affirmation"></div>
+  <button class="btn full" onclick="newAffirmation()" data-t="another">ANOTHER AFFIRMATION</button>
+ </div>
+</section>
+
+<section id="journal" class="page">
+ <div class="eyebrow">YOUR PRIVATE SPACE</div>
+ <h1 data-t="journalTitle">Dream journal</h1>
+ <div class="panel">
+  <label data-t="journalLabel">What is on your mind today?</label>
+  <textarea id="journalText" data-ph="journalPlaceholder" placeholder="Today I am grateful for..."></textarea>
+  <button class="btn full" onclick="saveJournal()" data-t="saveEntry">SAVE ENTRY</button>
+  <div id="journalEntries"></div>
+ </div>
+</section>
+
+<section id="goals" class="page">
+ <div class="eyebrow">SMALL STEPS, BIG DREAMS</div>
+ <h1 data-t="goalsTitle">My goals</h1>
+ <div class="panel">
+  <label data-t="goalLabel">Add a goal</label>
+  <input id="goalInput" data-ph="goalPlaceholder" placeholder="My next big goal">
+  <button class="btn full" onclick="addGoal()" data-t="addGoal">ADD GOAL</button>
+  <div id="goalList"></div>
+ </div>
+</section>
+
+<section id="relax" class="page">
+ <div class="eyebrow">TAKE A MOMENT</div>
+ <h1 data-t="relaxTitle">Relax & breathe</h1>
+ <div class="panel breath">
+  <p class="muted" data-t="breathText">Breathe in as the circle grows. Breathe out as it shrinks.</p>
+  <div class="circle" id="breathCircle">Breathe</div>
+  <p id="breathStatus" class="muted">Inhale • Exhale</p>
+  <button class="btn" onclick="toggleBreath()" id="breathBtn">START</button>
+ </div>
+</section>
+
+<section id="premium" class="page">
+ <div class="eyebrow">VISIONBOARD PREMIUM</div>
+ <h1 data-t="premiumTitle">Dream without limits.</h1>
+ <div class="panel">
+  <h2 data-t="premiumBenefits">Your dreams deserve more.</h2>
+  <p>✓ <span data-t="benefit1">Ad-free experience</span></p>
+  <p>✓ <span data-t="benefit2">Exclusive board themes</span></p>
+  <p>✓ <span data-t="benefit3">More AI creation credits when available</span></p>
+  <p>✓ <span data-t="benefit4">More ways to personalize your boards</span></p>
+  <p class="muted" data-t="coming">Premium purchases will be enabled before launch.</p>
+ </div>
+</section>
+<footer>VISIONBOARD • DREAM IT. DESIGN IT. LIVE IT.</footer>
 </main>
 
-<div class="modal" id="modal">
- <div class="modalbox">
-  <button class="close" id="close">×</button>
-  <div class="eyebrow">VISIONBOARD PREMIUM</div>
-  <h2>Dream without limits.</h2>
-  <p class="subtitle">Unlimited boards, exclusive themes and more creative tools.</p>
-  <p><strong>Premium plans coming soon.</strong></p>
-  <button class="primary" id="ok">OK</button>
- </div>
-</div>
-
-<footer>VISIONBOARD · Your dream life starts here.</footer>
+<nav class="bottom">
+ <button onclick="showPage('home')"><span>⌂</span><span data-t="home">Home</span></button>
+ <button onclick="showPage('create')"><span>▧</span><span data-t="boards">Boards</span></button>
+ <button onclick="showPage('affirm')"><span>✿</span><span data-t="daily">Daily</span></button>
+ <button onclick="showPage('journal')"><span>▤</span><span data-t="journalNav">Journal</span></button>
+ <button onclick="showPage('premium')"><span>♕</span>Premium</button>
+</nav>
 
 <script>
-const translations={
- en:{title:"Your dream life starts here.",subtitle:"Imagine the life you want. Give your dreams a place to grow.",promptLabel:"Describe your dream life",placeholder:"A beautiful home, financial freedom, travel...",create:"CREATE MY DREAM BOARD",myBoards:"My dream boards",premiumTitle:"Make your dreams limitless.",premiumText:"Unlock exclusive themes and unlimited boards.",premium:"EXPLORE PREMIUM",empty:"Your dream boards will appear here.",saved:"Your board has been saved on this device.",required:"Write a little about your dream first.",notice:"AI image generation will be connected in the next development phase."},
- tr:{title:"Hayalindeki hayat burada başlıyor.",subtitle:"İstediğin hayatı hayal et. Hayallerine büyüyecek bir yer aç.",promptLabel:"Hayalindeki hayatı anlat",placeholder:"Güzel bir ev, finansal özgürlük, seyahat...",create:"HAYAL PANOMU OLUŞTUR",myBoards:"Hayal panolarım",premiumTitle:"Hayallerinin sınırı olmasın.",premiumText:"Özel temaları ve sınırsız panoları keşfet.",premium:"PREMIUM'U KEŞFET",empty:"Hayal panoların burada görünecek.",saved:"Panon bu cihaza kaydedildi.",required:"Önce hayalini biraz anlat.",notice:"AI görsel üretimi sonraki geliştirme aşamasında bağlanacak."},
- de:{title:"Dein Traumleben beginnt hier.",subtitle:"Stell dir dein Wunschleben vor.",promptLabel:"Beschreibe dein Traumleben",placeholder:"Ein schönes Zuhause, finanzielle Freiheit...",create:"MEIN TRAUMBOARD ERSTELLEN",myBoards:"Meine Traumboards",premiumTitle:"Grenzenlose Träume.",premiumText:"Exklusive Designs und unbegrenzte Boards.",premium:"PREMIUM ENTDECKEN",empty:"Deine Boards erscheinen hier.",saved:"Dein Board wurde gespeichert.",required:"Beschreibe zuerst deinen Traum.",notice:"Die KI-Bildgenerierung folgt in einer späteren Phase."},
- fr:{title:"La vie de tes rêves commence ici.",subtitle:"Imagine la vie que tu souhaites.",promptLabel:"Décris la vie de tes rêves",placeholder:"Une belle maison, la liberté financière...",create:"CRÉER MON TABLEAU",myBoards:"Mes tableaux",premiumTitle:"Des rêves sans limites.",premiumText:"Découvre des thèmes exclusifs.",premium:"DÉCOUVRIR PREMIUM",empty:"Tes tableaux apparaîtront ici.",saved:"Ton tableau est enregistré.",required:"Décris d'abord ton rêve.",notice:"La génération d'images IA sera ajoutée ultérieurement."},
- es:{title:"La vida de tus sueños empieza aquí.",subtitle:"Imagina la vida que deseas.",promptLabel:"Describe la vida de tus sueños",placeholder:"Una casa bonita, libertad financiera...",create:"CREAR MI TABLERO",myBoards:"Mis tableros",premiumTitle:"Sueños sin límites.",premiumText:"Descubre temas exclusivos.",premium:"DESCUBRIR PREMIUM",empty:"Tus tableros aparecerán aquí.",saved:"Tu tablero está guardado.",required:"Describe primero tu sueño.",notice:"La generación de imágenes IA llegará en una próxima fase."},
- it:{title:"La vita dei tuoi sogni inizia qui.",subtitle:"Immagina la vita che desideri.",promptLabel:"Descrivi la vita dei tuoi sogni",placeholder:"Una bella casa, libertà finanziaria...",create:"CREA LA MIA BACHECA",myBoards:"Le mie bacheche",premiumTitle:"Sogni senza limiti.",premiumText:"Scopri temi esclusivi.",premium:"SCOPRI PREMIUM",empty:"Le tue bacheche appariranno qui.",saved:"La tua bacheca è stata salvata.",required:"Descrivi prima il tuo sogno.",notice:"La generazione di immagini AI arriverà in una fase successiva."},
- nl:{title:"Jouw droomleven begint hier.",subtitle:"Stel je het leven voor dat je wilt.",promptLabel:"Beschrijf jouw droomleven",placeholder:"Een mooi huis, financiële vrijheid...",create:"MAAK MIJN DROOMBORD",myBoards:"Mijn droomborden",premiumTitle:"Dromen zonder grenzen.",premiumText:"Ontdek exclusieve thema's.",premium:"ONTDEK PREMIUM",empty:"Je borden verschijnen hier.",saved:"Je bord is opgeslagen.",required:"Beschrijf eerst je droom.",notice:"AI-beeldgeneratie wordt later toegevoegd."},
- pt:{title:"A vida dos teus sonhos começa aqui.",subtitle:"Imagina a vida que desejas.",promptLabel:"Descreve a vida dos teus sonhos",placeholder:"Uma casa bonita, liberdade financeira...",create:"CRIAR O MEU PAINEL",myBoards:"Os meus painéis",premiumTitle:"Sonhos sem limites.",premiumText:"Descobre temas exclusivos.",premium:"DESCOBRIR PREMIUM",empty:"Os teus painéis aparecerão aqui.",saved:"O teu painel foi guardado.",required:"Descreve primeiro o teu sonho.",notice:"A geração de imagens por IA será adicionada numa próxima fase."}
+const words={
+en:{welcome:"Your dream life starts here.",intro:"Imagine it. Design it. Make it happen.",createTitle:"Create your vision board",createText:"Choose your photos and let us arrange them into a beautiful collage.",start:"CREATE MY BOARD",explore:"Explore your life",premiumTitle:"Dream without limits.",premiumText:"Explore exclusive themes and future AI features.",premiumBtn:"EXPLORE PREMIUM",boardTitle:"Create your dream board",boardName:"Board name",boardPlaceholder:"My dream life",photos:"Choose photos from your phone",photoHint:"Select several photos. They will be arranged automatically.",make:"CREATE AUTOMATIC COLLAGE",save:"SAVE",download:"DOWNLOAD COLLAGE",savedBoards:"Saved boards",aiTitle:"Let AI create your dream world.",aiText:"AI image generation is coming soon. For now, create beautiful collages with your own photos.",purposeTitle:"My life purpose",purposeLabel:"What matters most to you?",purposePlaceholder:"Write about the life you want...",affirmTitle:"Daily affirmations",another:"ANOTHER AFFIRMATION",journalTitle:"Dream journal",journalLabel:"What is on your mind today?",journalPlaceholder:"Today I am grateful for...",saveEntry:"SAVE ENTRY",goalsTitle:"My goals",goalLabel:"Add a goal",goalPlaceholder:"My next big goal",addGoal:"ADD GOAL",relaxTitle:"Relax & breathe",breathText:"Breathe in as the circle grows. Breathe out as it shrinks.",home:"Home",boards:"Boards",daily:"Daily",journalNav:"Journal",premiumBenefits:"Your dreams deserve more.",benefit1:"Ad-free experience",benefit2:"Exclusive board themes",benefit3:"More AI creation credits when available",benefit4:"More ways to personalize your boards",coming:"Premium purchases will be enabled before launch."},
+tr:{welcome:"Hayalindeki hayat burada başlıyor.",intro:"Hayal et. Tasarla. Gerçekleştir.",createTitle:"Hayal panonu oluştur",createText:"Fotoğraflarını seç, onları güzel bir kolaja dönüştürelim.",start:"PANOMU OLUŞTUR",explore:"Hayatını keşfet",premiumTitle:"Hayallerinin sınırı olmasın.",premiumText:"Özel temaları ve gelecekteki AI özelliklerini keşfet.",premiumBtn:"PREMIUM'U KEŞFET",boardTitle:"Hayal panonu oluştur",boardName:"Pano adı",boardPlaceholder:"Hayalimdeki hayat",photos:"Telefonundan fotoğraf seç",photoHint:"Birden fazla fotoğraf seç. Otomatik düzenlenecekler.",make:"OTOMATİK KOLAJ OLUŞTUR",save:"KAYDET",download:"KOLAJI İNDİR",savedBoards:"Kayıtlı panolar",aiTitle:"Hayal dünyanı AI oluştursun.",aiText:"AI görsel üretimi yakında eklenecek. Şimdilik kendi fotoğraflarınla kolaj oluşturabilirsin.",purposeTitle:"Hayat amacım",purposeLabel:"Senin için en önemli şey nedir?",purposePlaceholder:"Nasıl bir hayat istediğini yaz...",affirmTitle:"Günlük olumlamalar",another:"BAŞKA BİR OLUMLAMA",journalTitle:"Hayal günlüğü",journalLabel:"Bugün aklından neler geçiyor?",journalPlaceholder:"Bugün minnettar olduğum şey...",saveEntry:"GÜNLÜĞÜ KAYDET",goalsTitle:"Hedeflerim",goalLabel:"Hedef ekle",goalPlaceholder:"Bir sonraki büyük hedefim",addGoal:"HEDEF EKLE",relaxTitle:"Rahatla ve nefes al",breathText:"Daire büyürken nefes al, küçülürken nefes ver.",home:"Ana sayfa",boards:"Panolar",daily:"Günlük",journalNav:"Günlük",premiumBenefits:"Hayallerin daha fazlasını hak ediyor.",benefit1:"Reklamsız deneyim",benefit2:"Özel pano temaları",benefit3:"AI geldiğinde daha fazla üretim hakkı",benefit4:"Panolarını kişiselleştirme seçenekleri",coming:"Premium satın alma yayından önce etkinleştirilecek."},
+de:{welcome:"Dein Traumleben beginnt hier.",intro:"Träume. Gestalte. Verwirkliche.",createTitle:"Erstelle dein Vision Board",createText:"Wähle deine Fotos für eine schöne Collage.",start:"BOARD ERSTELLEN",explore:"Entdecke dein Leben",premiumTitle:"Träume ohne Grenzen.",premiumText:"Entdecke exklusive Designs und kommende KI-Funktionen.",premiumBtn:"PREMIUM ENTDECKEN",boardTitle:"Dein Traumboard",boardName:"Boardname",boardPlaceholder:"Mein Traumleben",photos:"Fotos auswählen",photoHint:"Wähle mehrere Fotos aus.",make:"COLLAGE ERSTELLEN",save:"SPEICHERN",download:"COLLAGE HERUNTERLADEN",savedBoards:"Gespeicherte Boards",aiTitle:"KI gestaltet deine Traumwelt.",aiText:"KI-Bildgenerierung kommt bald.",purposeTitle:"Mein Lebensziel",purposeLabel:"Was ist dir wichtig?",purposePlaceholder:"Schreibe über dein Wunschleben...",affirmTitle:"Tägliche Affirmationen",another:"WEITERE AFFIRMATION",journalTitle:"Traumtagebuch",journalLabel:"Was denkst du heute?",journalPlaceholder:"Heute bin ich dankbar für...",saveEntry:"EINTRAG SPEICHERN",goalsTitle:"Meine Ziele",goalLabel:"Ziel hinzufügen",goalPlaceholder:"Mein nächstes großes Ziel",addGoal:"ZIEL HINZUFÜGEN",relaxTitle:"Entspannen und atmen",breathText:"Atme ein, wenn der Kreis wächst, und aus, wenn er schrumpft.",home:"Start",boards:"Boards",daily:"Täglich",journalNav:"Tagebuch",premiumBenefits:"Deine Träume verdienen mehr.",benefit1:"Werbefrei",benefit2:"Exklusive Designs",benefit3:"Mehr KI-Credits, sobald verfügbar",benefit4:"Mehr Personalisierung",coming:"Premium-Käufe werden vor dem Start aktiviert."},
+fr:{welcome:"La vie de tes rêves commence ici.",intro:"Imagine. Crée. Réalise.",createTitle:"Crée ton tableau",createText:"Choisis tes photos pour créer un collage.",start:"CRÉER MON TABLEAU",explore:"Explore ta vie",premiumTitle:"Des rêves sans limites.",premiumText:"Découvre des thèmes exclusifs et de futures fonctions IA.",premiumBtn:"DÉCOUVRIR PREMIUM",boardTitle:"Créer mon tableau",boardName:"Nom du tableau",boardPlaceholder:"La vie de mes rêves",photos:"Choisir des photos",photoHint:"Sélectionne plusieurs photos.",make:"CRÉER LE COLLAGE",save:"ENREGISTRER",download:"TÉLÉCHARGER",savedBoards:"Mes tableaux",aiTitle:"L'IA crée ton univers de rêve.",aiText:"La création d'images IA arrive bientôt.",purposeTitle:"Mon objectif de vie",purposeLabel:"Qu'est-ce qui compte pour toi ?",purposePlaceholder:"Écris la vie que tu souhaites...",affirmTitle:"Affirmations quotidiennes",another:"AUTRE AFFIRMATION",journalTitle:"Journal des rêves",journalLabel:"À quoi penses-tu aujourd'hui ?",journalPlaceholder:"Aujourd'hui, je suis reconnaissant pour...",saveEntry:"ENREGISTRER",goalsTitle:"Mes objectifs",goalLabel:"Ajouter un objectif",goalPlaceholder:"Mon prochain grand objectif",addGoal:"AJOUTER",relaxTitle:"Se détendre et respirer",breathText:"Inspire quand le cercle grandit, expire quand il rétrécit.",home:"Accueil",boards:"Tableaux",daily:"Quotidien",journalNav:"Journal",premiumBenefits:"Tes rêves méritent plus.",benefit1:"Sans publicité",benefit2:"Thèmes exclusifs",benefit3:"Plus de crédits IA à venir",benefit4:"Plus de personnalisation",coming:"Les achats Premium seront activés avant le lancement."},
+es:{welcome:"La vida de tus sueños empieza aquí.",intro:"Imagina. Diseña. Consigue.",createTitle:"Crea tu tablero",createText:"Elige tus fotos para crear un collage.",start:"CREAR MI TABLERO",explore:"Explora tu vida",premiumTitle:"Sueños sin límites.",premiumText:"Descubre temas exclusivos y futuras funciones de IA.",premiumBtn:"DESCUBRIR PREMIUM",boardTitle:"Crear mi tablero",boardName:"Nombre del tablero",boardPlaceholder:"La vida de mis sueños",photos:"Elige tus fotos",photoHint:"Selecciona varias fotos.",make:"CREAR COLLAGE",save:"GUARDAR",download:"DESCARGAR COLLAGE",savedBoards:"Mis tableros",aiTitle:"La IA crea tu mundo ideal.",aiText:"La generación de imágenes con IA llegará pronto.",purposeTitle:"Mi propósito",purposeLabel:"¿Qué es lo más importante para ti?",purposePlaceholder:"Escribe sobre la vida que deseas...",affirmTitle:"Afirmaciones diarias",another:"OTRA AFIRMACIÓN",journalTitle:"Diario de sueños",journalLabel:"¿Qué tienes en mente hoy?",journalPlaceholder:"Hoy agradezco...",saveEntry:"GUARDAR",goalsTitle:"Mis objetivos",goalLabel:"Añadir objetivo",goalPlaceholder:"Mi próximo gran objetivo",addGoal:"AÑADIR",relaxTitle:"Relájate y respira",breathText:"Inspira cuando el círculo crezca y espira cuando se encoja.",home:"Inicio",boards:"Tableros",daily:"Diario",journalNav:"Diario",premiumBenefits:"Tus sueños merecen más.",benefit1:"Sin anuncios",benefit2:"Temas exclusivos",benefit3:"Más créditos de IA próximamente",benefit4:"Más personalización",coming:"Las compras Premium se activarán antes del lanzamiento."},
+it:{welcome:"La vita dei tuoi sogni inizia qui.",intro:"Immagina. Crea. Realizza.",createTitle:"Crea la tua bacheca",createText:"Scegli le foto per creare un collage.",start:"CREA LA MIA BACHECA",explore:"Esplora la tua vita",premiumTitle:"Sogni senza limiti.",premiumText:"Scopri temi esclusivi e future funzioni AI.",premiumBtn:"SCOPRI PREMIUM",boardTitle:"Crea la tua bacheca",boardName:"Nome bacheca",boardPlaceholder:"La vita dei miei sogni",photos:"Scegli le foto",photoHint:"Seleziona più foto.",make:"CREA COLLAGE",save:"SALVA",download:"SCARICA COLLAGE",savedBoards:"Le mie bacheche",aiTitle:"L'AI crea il tuo mondo ideale.",aiText:"La generazione di immagini AI arriverà presto.",purposeTitle:"Il mio scopo",purposeLabel:"Cosa conta di più per te?",purposePlaceholder:"Scrivi della vita che desideri...",affirmTitle:"Affermazioni quotidiane",another:"UN'ALTRA AFFERMAZIONE",journalTitle:"Diario dei sogni",journalLabel:"A cosa pensi oggi?",journalPlaceholder:"Oggi sono grato per...",saveEntry:"SALVA",goalsTitle:"I miei obiettivi",goalLabel:"Aggiungi un obiettivo",goalPlaceholder:"Il mio prossimo grande obiettivo",addGoal:"AGGIUNGI",relaxTitle:"Rilassati e respira",breathText:"Inspira quando il cerchio cresce ed espira quando si restringe.",home:"Home",boards:"Bacheche",daily:"Ogni giorno",journalNav:"Diario",premiumBenefits:"I tuoi sogni meritano di più.",benefit1:"Senza pubblicità",benefit2:"Temi esclusivi",benefit3:"Più crediti AI in futuro",benefit4:"Più personalizzazione",coming:"Gli acquisti Premium saranno attivati prima del lancio."},
+nl:{welcome:"Jouw droomleven begint hier.",intro:"Droom. Ontwerp. Bereik.",createTitle:"Maak je visionboard",createText:"Kies foto's voor een mooie collage.",start:"MAAK MIJN BORD",explore:"Ontdek je leven",premiumTitle:"Dromen zonder grenzen.",premiumText:"Ontdek exclusieve thema's en toekomstige AI-functies.",premiumBtn:"ONTDEK PREMIUM",boardTitle:"Maak je droombord",boardName:"Naam van het bord",boardPlaceholder:"Mijn droomleven",photos:"Kies foto's",photoHint:"Selecteer meerdere foto's.",make:"MAAK COLLAGE",save:"OPSLAAN",download:"DOWNLOAD COLLAGE",savedBoards:"Mijn borden",aiTitle:"AI creëert jouw droomwereld.",aiText:"AI-beeldgeneratie komt binnenkort.",purposeTitle:"Mijn levensdoel",purposeLabel:"Wat is belangrijk voor jou?",purposePlaceholder:"Schrijf over het leven dat je wilt...",affirmTitle:"Dagelijkse affirmaties",another:"NOG EEN AFFIRMATIE",journalTitle:"Dromendagboek",journalLabel:"Wat houdt je vandaag bezig?",journalPlaceholder:"Vandaag ben ik dankbaar voor...",saveEntry:"OPSLAAN",goalsTitle:"Mijn doelen",goalLabel:"Doel toevoegen",goalPlaceholder:"Mijn volgende grote doel",addGoal:"DOEL TOEVOEGEN",relaxTitle:"Ontspan en adem",breathText:"Adem in als de cirkel groeit en uit als hij krimpt.",home:"Start",boards:"Borden",daily:"Dagelijks",journalNav:"Dagboek",premiumBenefits:"Je dromen verdienen meer.",benefit1:"Geen advertenties",benefit2:"Exclusieve thema's",benefit3:"Meer AI-tegoed later",benefit4:"Meer personalisatie",coming:"Premium-aankopen worden voor de lancering ingeschakeld."},
+pt:{welcome:"A vida dos teus sonhos começa aqui.",intro:"Imagina. Cria. Conquista.",createTitle:"Cria o teu painel",createText:"Escolhe fotografias para criar uma colagem.",start:"CRIAR O MEU PAINEL",explore:"Explora a tua vida",premiumTitle:"Sonhos sem limites.",premiumText:"Descobre temas exclusivos e futuras funções de IA.",premiumBtn:"DESCOBRIR PREMIUM",boardTitle:"Criar o meu painel",boardName:"Nome do painel",boardPlaceholder:"A vida dos meus sonhos",photos:"Escolher fotografias",photoHint:"Seleciona várias fotografias.",make:"CRIAR COLAGEM",save:"GUARDAR",download:"DESCARREGAR COLAGEM",savedBoards:"Os meus painéis",aiTitle:"A IA cria o teu mundo de sonho.",aiText:"A geração de imagens por IA chegará em breve.",purposeTitle:"O meu propósito",purposeLabel:"O que é mais importante para ti?",purposePlaceholder:"Escreve sobre a vida que desejas...",affirmTitle:"Afirmações diárias",another:"OUTRA AFIRMAÇÃO",journalTitle:"Diário de sonhos",journalLabel:"O que pensas hoje?",journalPlaceholder:"Hoje agradeço...",saveEntry:"GUARDAR",goalsTitle:"Os meus objetivos",goalLabel:"Adicionar objetivo",goalPlaceholder:"O meu próximo grande objetivo",addGoal:"ADICIONAR",relaxTitle:"Relaxar e respirar",breathText:"Inspira quando o círculo cresce e expira quando diminui.",home:"Início",boards:"Painéis",daily:"Diário",journalNav:"Diário",premiumBenefits:"Os teus sonhos merecem mais.",benefit1:"Sem anúncios",benefit2:"Temas exclusivos",benefit3:"Mais créditos de IA no futuro",benefit4:"Mais personalização",coming:"As compras Premium serão ativadas antes do lançamento."}
 };
-let lang="en",category="Dream Life";
+let lang="en",selectedFiles=[],collageData=null,breathing=false,breathTimer=null;
 const $=id=>document.getElementById(id);
-function t(key){return translations[lang][key]||translations.en[key]}
-function applyLanguage(){
- lang=$("language").value;
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
- $("dream").placeholder=t("placeholder");
- render();
+function tr(k){return words[lang]?.[k]||words.en[k]||k}
+function applyLang(){
+ lang=$("lang").value;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
+ document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=tr(el.dataset.ph));
+ showAffirmation();
 }
-$("language").addEventListener("change",applyLanguage);
-document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");category=btn.dataset.cat;
-}));
-function getBoards(){
- try{return JSON.parse(localStorage.getItem("visionBoards")||"[]")}
- catch(e){return []}
+$("lang").onchange=applyLang;
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ if(id==="create")renderBoards();
+ if(id==="journal")renderJournal();
+ if(id==="goals")renderGoals();
+ window.scrollTo(0,0);
 }
-function render(){
- const boards=getBoards(),box=$("boards");
- box.innerHTML="";
- if(!boards.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+t("empty")+'</div>';return}
- boards.forEach(b=>{
-  const card=document.createElement("article");
-  card.className="board";
-  const tag=document.createElement("small");
-  tag.textContent=b.category.toUpperCase();
-  const title=document.createElement("strong");
-  title.textContent=b.title;
-  const date=document.createElement("small");
-  date.textContent=b.date;
-  card.append(tag,title,date);box.append(card);
- });
-}
-$("create").addEventListener("click",()=>{
- const dream=$("dream").value.trim();
- if(!dream){$("notice").textContent=t("required");return}
- const boards=getBoards();
- boards.unshift({
-  title:dream.length>55?dream.slice(0,52)+"...":dream,
-  category:category,date:new Date().toLocaleDateString(),
-  description:dream
- });
- try{
-  localStorage.setItem("visionBoards",JSON.stringify(boards));
-  $("dream").value="";$("notice").textContent=t("saved");render();
- }catch(e){$("notice").textContent="Storage unavailable. Please try again."}
+const dbPromise=new Promise((resolve,reject)=>{
+ const req=indexedDB.open("VisionBoardDB",1);
+ req.onupgradeneeded=()=>req.result.createObjectStore("data");
+ req.onsuccess=()=>resolve(req.result);
+ req.onerror=()=>reject(req.error);
 });
-$("premium").onclick=()=>$("modal").classList.add("show");
-$("close").onclick=$("ok").onclick=()=>$("modal").classList.remove("show");
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
-applyLanguage();
+async function dbGet(key){
+ const db=await dbPromise;
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction("data").objectStore("data").get(key);
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
+ });
+}
+async function dbSet(key,value){
+ const db=await dbPromise;
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("data","readwrite");
+  tx.objectStore("data").put(value,key);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+}
+$("photos").onchange=()=>{
+ selectedFiles=Array.from($("photos").files).slice(0,12);
+ $("preview").innerHTML="";
+ $("saveBoard").classList.add("hidden");
+ $("downloadBoard").classList.add("hidden");
+ selectedFiles.forEach(file=>{
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  $("preview").append(img);
+ });
+};
+function compress(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,1000/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",.78));
+   };
+   img.onerror=reject;img.src=reader.result;
+  };
+  reader.onerror=reject;reader.readAsDataURL(file);
+ });
+}
+$("makeCollage").onclick=async()=>{
+ if(!selectedFiles.length){$("boardMessage").textContent="Please select at least one photo.";return}
+ $("makeCollage").disabled=true;
+ $("boardMessage").textContent="Creating your collage...";
+ try{
+  const images=await Promise.all(selectedFiles.map(compress));
+  collageData=images;
+  $("preview").innerHTML="";
+  images.forEach(src=>{const img=document.createElement("img");img.src=src;$("preview").append(img)});
+  $("saveBoard").classList.remove("hidden");
+  $("downloadBoard").classList.remove("hidden");
+  $("boardMessage").textContent="Your collage is ready!";
+ }catch(e){$("boardMessage").textContent="Could not process these photos. Please try smaller images."}
+ $("makeCollage").disabled=false;
+};
+function drawCollage(images){
+ return new Promise((resolve,reject)=>{
+  const canvas=document.createElement("canvas");
+  const cols=images.length===1?1:2,rows=Math.ceil(images.length/cols);
+  const w=1200,h=1500,gap=12;
+  canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#f7f2e9";ctx.fillRect(0,0,w,h);
+  const cellW=(w-gap*(cols+1))/cols,cellH=(h-gap*(rows+1))/rows;
+  let done=0;
+  images.forEach((src,i)=>{
+   const img=new Image();
+   img.onload=()=>{
+    const x=gap+(i%cols)*(cellW+gap),y=gap+Math.floor(i/cols)*(cellH+gap);
+    const scale=Math.max(cellW/img.width,cellH/img.height);
+    const sw=cellW/scale,sh=cellH/scale;
+    ctx.save();ctx.beginPath();ctx.roundRect(x,y,cellW,cellH,18);ctx.clip();
+    ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,cellW,cellH);
+    ctx.restore();
+    if(++done===images.length)resolve(canvas);
+   };
+   img.onerror=reject;img.src=src;
+  });
+ });
+}
+$("downloadBoard").onclick=async()=>{
+ try{
+  const canvas=await drawCollage(collageData);
+  const a=document.createElement("a");
+  a.download="my-vision-board.jpg";a.href=canvas.toDataURL("image/jpeg",.9);a.click();
+ }catch(e){$("boardMessage").textContent="Could not export collage."}
+};
+$("saveBoard").onclick=async()=>{
+ try{
+  const boards=await dbGet("boards")||[];
+  boards.unshift({name:$("boardName").value.trim()||"My Dream Board",images:collageData,date:new Date().toLocaleDateString()});
+  await dbSet("boards",boards);
+  $("boardMessage").textContent="Your board is saved on this device.";
+  renderBoards();
+ }catch(e){$("boardMessage").textContent="Storage is full. Try fewer or smaller photos."}
+};
+async function renderBoards(){
+ const box=$("savedBoards"),boards=await dbGet("boards")||[];
+ box.innerHTML="";
+ if(!boards.length){box.innerHTML='<div class="empty">Your saved boards will appear here.</div>';return}
+ boards.forEach((b,i)=>{
+  const card=document.createElement("div");card.className="board-card";
+  const title=document.createElement("h3");title.textContent=b.name;
+  const date=document.createElement("p");date.className="muted";date.textContent=b.date;
+  const image=document.createElement("img");
+  image.src=b.images[0];
+  const remove=document.createElement("button");remove.className="btn secondary";remove.textContent="Delete";
+  remove.onclick=async()=>{const all=await dbGet("boards")||[];all.splice(i,1);await dbSet("boards",all);renderBoards()};
+  card.append(title,date,image,remove);box.append(card);
+ });
+}
+const affirmations={
+ en:["I am creating a life I love.","I deserve happiness and abundance.","Every small step brings me closer to my dreams.","I believe in my potential."],
+ tr:["Sevdiğim hayatı adım adım kuruyorum.","Mutluluğu ve bolluğu hak ediyorum.","Her küçük adım beni hayallerime yaklaştırıyor.","Potansiyelime güveniyorum."],
+ de:["Ich erschaffe ein Leben, das ich liebe.","Ich verdiene Glück und Fülle.","Jeder Schritt bringt mich meinen Träumen näher."],
+ fr:["Je crée une vie que j'aime.","Je mérite le bonheur et l'abondance.","Chaque pas me rapproche de mes rêves."],
+ es:["Estoy creando una vida que amo.","Merezco felicidad y abundancia.","Cada paso me acerca a mis sueños."],
+ it:["Sto creando una vita che amo.","Merito felicità e abbondanza.","Ogni passo mi avvicina ai miei sogni."],
+ nl:["Ik creëer een leven waar ik van hou.","Ik verdien geluk en overvloed.","Elke stap brengt me dichter bij mijn dromen."],
+ pt:["Estou a criar uma vida que amo.","Mereço felicidade e abundância.","Cada passo aproxima-me dos meus sonhos."]
+};
+function showAffirmation(){
+ const list=affirmations[lang]||affirmations.en;
+ $("affirmation").textContent=list[Math.floor(Math.random()*list.length)];
+}
+function newAffirmation(){showAffirmation()}
+function savePurpose(){
+ localStorage.setItem("vbPurpose",$("purposeText").value);
+ $("purposeMessage").textContent="Saved on this device.";
+}
+$("purposeText").value=localStorage.getItem("vbPurpose")||"";
+async function saveJournal(){
+ const text=$("journalText").value.trim();if(!text)return;
+ const entries=JSON.parse(localStorage.getItem("vbJournal")||"[]");
+ entries.unshift({text,date:new Date().toLocaleString()});
+ localStorage.setItem("vbJournal",JSON.stringify(entries));
+ $("journalText").value="";renderJournal();
+}
+function renderJournal(){
+ const box=$("journalEntries"),entries=JSON.parse(localStorage.getItem("vbJournal")||"[]");
+ box.innerHTML="";
+ entries.forEach(e=>{
+  const p=document.createElement("div");p.className="board-card";
+  const date=document.createElement("small");date.className="muted";date.textContent=e.date;
+  const body=document.createElement("p");body.textContent=e.text;p.append(date,body);box.append(p);
+ });
+}
+function addGoal(){
+ const input=$("goalInput"),value=input.value.trim();if(!value)return;
+ const goals=JSON.parse(localStorage.getItem("vbGoals")||"[]");
+ goals.push({text:value,done:false});localStorage.setItem("vbGoals",JSON.stringify(goals));
+ input.value="";renderGoals();
+}
+function renderGoals(){
+ const box=$("goalList"),goals=JSON.parse(localStorage.getItem("vbGoals")||"[]");box.innerHTML="";
+ goals.forEach((g,i)=>{
+  const row=document.createElement("div");row.className="goal";
+  const check=document.createElement("input");check.type="checkbox";check.checked=g.done;
+  check.onchange=()=>{goals[i].done=check.checked;localStorage.setItem("vbGoals",JSON.stringify(goals));renderGoals()};
+  const text=document.createElement("span");text.textContent=g.text;
+  if(g.done)text.style.textDecoration="line-through";
+  const del=document.createElement("button");del.className="secondary";del.textContent="×";
+  del.onclick=()=>{goals.splice(i,1);localStorage.setItem("vbGoals",JSON.stringify(goals));renderGoals()};
+  row.append(check,text,del);box.append(row);
+ });
+}
+function toggleBreath(){
+ breathing=!breathing;
+ $("breathBtn").textContent=breathing?"STOP":"START";
+ if(breathTimer)clearInterval(breathTimer);
+ if(!breathing){$("breathStatus").textContent="Inhale • Exhale";return}
+ let inhale=true;
+ $("breathStatus").textContent="Inhale";
+ breathTimer=setInterval(()=>{inhale=!inhale;$("breathStatus").textContent=inhale?"Inhale":"Exhale"},4000);
+}
+applyLang();
+renderBoards();
+renderJournal();
+renderGoals();
 </script>
 </body>
 </html>
