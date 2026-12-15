@@ -1,0 +1,16 @@
+{
+  "name": "VisionBoard - Dream Life",
+  "short_name": "VisionBoard",
+  "start_url": "/visionboard-app/",
+  "display": "standalone",
+  "background_color": "#f7f2e9",
+  "theme_color": "#f7f2e9",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
