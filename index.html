@@ -120,14 +120,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <button class="btn full hidden" id="saveBoard" data-t="save">SAVE MY BOARD</button>
   <button class="btn secondary full hidden" id="downloadBoard" data-t="download">DOWNLOAD COLLAGE</button>
   <p class="muted" id="boardMessage"></p>
-   <div class="panel">
-  <div class="eyebrow">DREAM PHOTO FINDER</div>
-  <h2 data-t="aiTitle">Find aesthetic photos for your dream.</h2>
-  <p class="muted" data-t="aiDesc">Type what you dream of (e.g., beach house, Paris, luxury car) and add instant photos to your board.</p>
-  <input id="aiDreamInput" data-ph="aiPh" placeholder="Ex: Peaceful beach house, Paris, modern workspace...">
-  <button class="btn full" id="generateAiBtn" data-t="aiBtn">🔍 FIND & ADD DREAM PHOTO</button>
-  <p class="muted" id="aiStatus"></p>
-   </div>
  <h2 data-t="savedBoards">Saved boards</h2>
  <div id="savedBoards"></div>
 </section>
@@ -331,8 +323,7 @@ function drawCollage(images){
 $("downloadBoard").onclick=async()=>{
  try{
   const canvas=await drawCollage(collageData);
-  const a=document.createElement("a");
-  a.download="my-vision-board.jpg";a.href=canvas.toDataURL("image/jpeg",.9);a.click();
+ const dataUrl=canvas.toDataURL("image/jpeg",0.92);if(navigator.share&&navigator.canShare){const b=await(await fetch(dataUrl)).blob();const f=new File([b],"my-vision-board.jpg",{type:"image/jpeg"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"VisionBoard"});return;}}const a=document.createElement("a");a.download="my-vision-board.jpg";a.href=dataUrl;a.click();
  }catch(e){$("boardMessage").textContent="Could not export collage."}
 };
 $("saveBoard").onclick=async()=>{
