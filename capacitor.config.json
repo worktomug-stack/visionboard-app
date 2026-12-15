@@ -1,0 +1,6 @@
+{
+  "appId": "com.worktomug.visionboard",
+  "appName": "VisionBoard",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
